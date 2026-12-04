@@ -123,3 +123,15 @@
 - [ ] 大屏焦点移动与按键方向一致，返回键行为正确。
 - [ ] 笔与手指等价，书写时不被掌触、跳动或自动滚动打断。
 - [ ] 仅用一个开关也能遍历并激活全部功能。
+
+## 技术栈
+
+> 输入实现先统一事件模型，再按设备增强；每引入一种手势，都要同时留键盘与按钮路径。
+
+- **Web 统一用 Pointer Events。** `pointerdown/move/up` 同时覆盖鼠标、触控与笔；需要手势识别时用 `@use-gesture/react` 或 `react-aria` 的交互钩子，不要为每种设备写一套监听。
+- **拖放用 dnd-kit 或原生 HTML5 拖放。** dnd-kit 提供键盘拖放、碰撞检测与无障碍播报；原生拖放只适合简单场景，且要补触摸替代。
+- **键盘用快捷键库并做输入守卫。** tinykeys、react-hotkeys-hook 或 Mousetrap；输入框聚焦或输入法组合期间不触发全局快捷键，标准组合键不劫持。
+- **原生手势用平台识别器。** iOS 用 UIGestureRecognizer，Android 用 Compose `pointerInput`/GestureDetector，Flutter 用 `GestureDetector`；冲突手势要在真机上实测优先级。
+- **大屏与手柄用焦点模型。** Web 用 roving tabindex 或 `react-aria` 的 FocusScope，TV 用平台焦点引擎；Gamepad API 与 WebXR 输入源提供摇杆与按键映射。
+- **输入法组合期保护。** 监听 `compositionstart`/`compositionend`，组合期间不提交、不触发快捷键；回车确认候选与回车提交要分开。
+- **测试用真机与自动化组合。** Playwright 可模拟触摸与键盘，但手势冲突、掌触与虚拟键盘遮挡必须在真机上验收。

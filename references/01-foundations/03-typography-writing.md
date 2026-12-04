@@ -130,3 +130,16 @@
 - [ ] 从右到左环境下对齐、方向性控件与图标镜像正确，数字未反转。
 - [ ] 每个按钮都是动词，错误文案包含原因与下一步。
 - [ ] 文案中没有双关、缩略语和写死长度的假设，图片中无文字。
+
+## 技术栈
+
+> 排印先靠系统字体与相对单位，本地化交给标准格式化 API；自定义字体是最后一步，不是起点。
+
+- **默认系统字体栈。** `system-ui` 加各平台回退（`-apple-system`、`Segoe UI`、`Noto Sans CJK` 等）；它能覆盖多语言字形、字号缩放与良好的小字渲染。
+- **自定义字体用可变字体 + `woff2`，并限制数量。** 子集化、`font-display: swap` 或 `optional`、关键字体预加载；为字符缺失与加载失败保留度量接近的回退链。
+- **字号与行高用相对单位。** `rem`/`em` 随用户缩放，`line-height` 不带单位；不要用 `clamp()` 把字号锁死到无法放大，流体字号只在 200% 缩放下仍成立时使用。
+- **数字与表格用 OpenType 特性。** `font-variant-numeric: tabular-nums` 让数字列对齐；需要时用 `font-feature-settings` 控制连字与旧式数字。
+- **日期、数字、货币、单位交给 `Intl`。** `Intl.DateTimeFormat`、`Intl.NumberFormat`、`Intl.RelativeTimeFormat`、`Intl.PluralRules`；前后端共用同一 locale 与格式约定。
+- **翻译用 ICU MessageFormat 或同类方案。** 复数、性别、变量占位由格式化库处理，不要用字符串拼接；`i18next`、`FormatJS`、`Fluent` 均可，关键是整句翻译。
+- **RTL 用 `dir` 与逻辑属性。** 不在 CSS 里写死 left/right；方向性图标按 `:dir(rtl)` 或逻辑属性翻转，数字与编号不翻转。
+- **用伪本地化与最长文案测试。** 用伪语言（如 `en-XA`）拉长 30%–40%，检查截断、换行与按钮溢出；字体回退在缺字语言下单独验。

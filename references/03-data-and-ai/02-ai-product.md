@@ -489,3 +489,17 @@ Agent 会重试、会并发、会在超时后换一种方式再来一次。接�
 - [ ] OAuth 2.0/2.1 + PKCE + 受众绑定，scope 最小化、可撤销、无原样 token 透传。
 - [ ] 破坏性、金钱与外发动作有服务端审批、dry-run 或软删除、审计与配额。
 - [ ] 有沙箱、版本化、错误码表、可查询日志与可运行的示例 agent。
+
+## 技术栈
+
+> 默认用 Eino 统一模型接入、编排与可观测性；换框架的代价通常不在接入，而在状态、工具权限与评测的迁移。
+
+- **默认统一用 Eino。** [Eino](https://www.cloudwego.io/docs/eino/) 是 CloudWeGo 的 Go LLM 应用框架，覆盖 ChatModel、RAG 组件、工具调用、编排、Agent、人工介入与可观测性；源码见 [GitHub](https://github.com/cloudwego/eino)。
+- **组件先复用再自研。** ChatModel、Retriever、Embedding、Indexer、ChatTemplate、Document Loader/Parser、Tools 都有现成抽象；不要先写一套平行实现。
+- **Agent 用 ADK 构建。** ChatModelAgent、Runner、AgentEvent、ReAct、多 Agent 协作与中间件都在 ADK 里；不要把 Agent 循环散落在业务代码里。
+- **编排用 Chain/Graph/Workflow。** 线性流程用 Chain，分支与并行用 Graph，需要人工节点与恢复用 Workflow；编排与组件分离，换模型或工具不重写业务。
+- **人工介入用 Interrupt/Checkpoint。** 需要审批、补充信息或长任务续跑时，把中断点与状态存到外部存储；不要靠内存里的对话历史假装可恢复。
+- **可观测性用 Callback/Trace。** 记录每次模型与工具调用、耗时与错误，落到日志或链路系统；实时事件不能代替审计日志。
+- **边界要写进选型记录。** Eino 是 Go 框架，主产品非 Go 时把 Agent 层做成独立服务；它不是模型托管、不是零信任沙箱、也不是开箱即用的持久工作流引擎。
+- **协议分开用。** MCP 负责工具接入，A2A 负责 agent 协作；授权用 OAuth 2.1 + PKCE，token 绑定受众并按 RFC 8693 换发，不要原样透传。
+- **安全与成本默认最小。** 工具权限逐项声明、危险操作走人工审批；提示注入始终成立，密钥走环境变量或密钥管理，循环设调用上限、超时与终止条件。

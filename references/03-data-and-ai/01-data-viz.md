@@ -134,3 +134,16 @@
 - [ ] 关键信息无需悬停即可获得，键盘可遍历数据点。
 - [ ] 空、加载、出错、数据过期都有对应状态且提供出路。
 - [ ] 小屏下布局重排而非压缩，比例关系保持不变。
+
+## 技术栈
+
+> 图表库按"定制程度、数据量、复用范围"选，不按知名度；选型不能替代图表类型的判断。
+
+- **完全定制或非标准图形 → [D3](https://d3js.org/)。** 它的价值在底层控制与数据联结，不在"更专业"；标准 mark 能表达时不要动 D3。
+- **声明式 + 交互 + 数据变换 → [Vega-Lite](https://vega.github.io/vega-lite/)。** 适合快速得到可交互、可复现的图表，规格即配置；复杂自定义再用 Vega 或 D3 兜底。
+- **探索性、最短代码 → [Observable Plot](https://observablehq.com/plot/)。** 适合分析师与内部工具，默认样式合理，改造成本低。
+- **大数据量、非常规图或跨框架复用 → [ECharts](https://echarts.apache.org/)。** Canvas 渲染、图表类型全，可在 Vue/React/原生页面复用；开启 `aria` 与 `decal` 才有基本无障碍。
+- **React 后台常规图（几千点以内）→ [Recharts](https://recharts.org/)。** API 简单、与 React 组合自然；点数过万或实时流改用 Canvas/WebGL 方案。
+- **超过约一万点用 Canvas，百万级用 WebGL。** deck.gl、regl 或 ECharts GL；SVG 在此量级会先卡交互，再卡内存。
+- **原生图表用平台框架。** iOS/macOS 用 Swift Charts，Android 用 Compose 图表库或 MPAndroidChart；跨端一致优先 WebView/Canvas 方案。
+- **可访问性用 SVG + 数据表兜底。** 每图有标题、替代描述与可切换的数据表；颜色不单独承载含义，灰度与色盲下可读，见 [无障碍与包容性](../01-foundations/06-accessibility.md)。

@@ -123,3 +123,15 @@
 - [ ] 触感用于离散事件、模式一致、可关闭，且不与音效机械重复。
 - [ ] 声音可静音，静音后信息不丢失，中断与恢复行为合理。
 - [ ] 超过 1 秒的等待有进展反馈，长时间等待可取消。
+
+## 技术栈
+
+> 动效优先用平台自带的过渡能力；引入动画库只在使用频率和复杂度都值得时。
+
+- **CSS 过渡与动画优先。** 只动 `transform` 与 `opacity`，用 `cubic-bezier` 对齐 100–200ms 的短反馈与 200–400ms 的转场；`prefers-reduced-motion: reduce` 下改为即时切换或短淡入。
+- **需要可中断的复杂动画时用 Web Animations API。** 它能读取进度、反向与取消；比堆 CSS class 更可控，也无需引入库。
+- **View Transitions API 用于同文档或跨文档转场。** 共享元素用 `view-transition-name`；不支持的浏览器必须能直接切换，不能因转场缺失而无法使用。
+- **动画库按复杂度选。** 常规 React 过渡可用 Motion（原 Framer Motion），时间线编排可用 GSAP，角色与插画动画用 Rive 或 Lottie；简单淡入淡出不要引库。
+- **触感用平台反馈生成器。** iOS 用 `UIFeedbackGenerator`/Core Haptics，Android 用 `HapticFeedbackConstants`/`Vibrator`，Flutter 用 `HapticFeedback`；Web 的 `navigator.vibrate` 支持有限，只能当增强。
+- **音效用平台音频 API。** Web 用 Web Audio API 或 `Audio`，原生用 AVAudioPlayer/MediaPlayer/SoundPool；静音开关与音频焦点必须被尊重。
+- **性能用真机分析。** Chrome DevTools Performance、Perfetto、Xcode Instruments 看掉帧与主线程阻塞；不要为动画加厚模糊、大面积阴影或逐帧改布局。

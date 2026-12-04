@@ -122,3 +122,15 @@
 - [ ] 分屏、多窗口、全屏三种状态下控制都可达、可退出。
 - [ ] 小屏、大屏、可穿戴、空间界面的密度分别校准过。
 - [ ] 空间界面中重要内容位于视场中央，控件之间留有足够间距。
+
+## 技术栈
+
+> 布局能力决定适配成本；优先用平台原生的布局系统，而不是用绝对定位和魔法数字堆出来。
+
+- **Web 布局用 Grid + Flexbox，断点让位于容器查询。** 组件按自身可用宽度重排（`@container`），页面级再用媒体查询；能按空间决策，就不按设备型号写死。
+- **方向与安全区用标准能力。** 逻辑属性（`margin-inline`、`inset-inline-start`）代替左右硬编码；安全区用 `env(safe-area-inset-*)`，移动视口用 `dvh`/`svh` 而不是写死 `100vh`。
+- **原生布局用各自的约束系统。** iOS/macOS 用 Auto Layout 或 SwiftUI 的 `VStack/HStack/Grid`，Android 用 Compose 的 `Row/Column/Box` 与 WindowSizeClass，Flutter 用 `LayoutBuilder` + `MediaQuery`，Qt 用布局管理器而不是固定坐标。
+- **桌面外壳决定适配边界。** Tauri 用系统 WebView（引擎差异要在三平台验收），Electron 自带 Chromium（一致但包体大），GPUI 自绘（性能与延迟优先，需自建布局与无障碍）。选型见 [专业-03](../04-professional/03-pro-workflows.md) 技术栈。
+- **移动端按复用需求选栈。** 已有 React 代码 → [React Native](https://reactnative.dev/docs/getting-started) + [Expo](https://docs.expo.dev/)；要跨端像素一致 → [Flutter](https://docs.flutter.dev/)；单平台或重硬件 → 原生 [Kotlin](https://kotlinlang.org/docs/)/[Swift](https://www.swift.org/documentation/)；只共享逻辑 → [KMP](https://kotlinlang.org/docs/multiplatform.html)。跨端共用同一套间距与断点令牌，而不是各端各写一套。
+- **窗口与分屏用平台 API。** 桌面端记住窗口尺寸与位置，分栏设最小宽度与折叠阈值，不靠 CSS 猜。
+- **验证按窗口而不是设备。** 用 Playwright 的多视口、真机与模拟器分别测最小/最大窗口、横竖屏、200% 字号与分屏，优先暴露截断与重叠。

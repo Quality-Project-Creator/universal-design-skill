@@ -159,3 +159,15 @@
 - [ ] 桌面端所有工具栏与右键命令都能在菜单中找到对应项，关键流程可纯键盘完成。
 - [ ] 窗口记住尺寸位置，分栏面板可隐藏且能从按钮与菜单两处恢复。
 - [ ] 任意外部链接打开后，用户能继续导航而不是卡在孤立页面。
+
+## 技术栈
+
+> 导航的默认实现是"URL 即状态"；Web 框架选型先看内容性质与现有代码，不按偏好。
+
+- **Web 元框架按内容分。** 内容、营销、文档站 → [Astro](https://docs.astro.build/)；要 SSR + SEO 的 React 产品 → [Next.js](https://nextjs.org/docs)；已有 Vue → [Nuxt](https://nuxt.com/docs)；要小包全栈 → [SvelteKit](https://svelte.dev/docs/kit)；纯 SPA 或后台 → [Vite](https://vite.dev/guide/) + [React](https://react.dev/)。
+- **SPA 路由用成熟方案。** [React Router](https://reactrouter.com/) 或 [TanStack Router](https://tanstack.com/router) 管路径、嵌套与类型安全；Vue 用 [Vue Router](https://router.vuejs.org/)；不要手写 history 与匹配逻辑。
+- **状态放 URL。** 筛选、排序、分页、选中项写进查询参数或路由状态，刷新、分享与返回才能还原；滚动位置用框架的 scroll restoration 或按路由自行记录。
+- **搜索按规模选。** 小数据量用 Fuse.js 等本地模糊搜索，大数据量用 Meilisearch、Algolia 或 Typesense；输入防抖，保留上次结果避免闪烁。
+- **命令入口用现成面板库。** React 可用 cmdk 或 kbar；桌面端用 Tauri 菜单 API、Electron `Menu`、SwiftUI `Commands` 或 Qt 菜单，保证菜单、快捷键与命令面板指向同一动作。
+- **深链与恢复是契约。** 每个可独立理解的对象有稳定地址；外部链接进入第三层时，返回路径由路由层级推导，而不是写死首页。
+- **桌面窗口状态用平台 API 持久化。** 记住尺寸、位置、分栏与选中项；Tauri/Electron 各有窗口状态插件，原生用窗口恢复机制。

@@ -2,16 +2,17 @@
 
 > 平台无关、面向 AI agent 的产品设计规范库。A platform-neutral product design skill for AI agents.
 
-**版本：1.0.0** · 2026-12-02
+**版本：1.0.1** · 2026-12-04
 
 ## 这是什么
 
-Universal Design Skill 把 Apple 人机界面指南的通用设计判断蒸馏成一套可被 AI agent 直接读取的规范，并补充了 HIG 未覆盖的 CLI、TUI、专业软件/高密度工作流与技术栈选型。
+Universal Design Skill 把 Apple 人机界面指南的通用设计判断蒸馏成一套可被 AI agent 直接读取的规范，并补充了 HIG 未覆盖的 CLI、TUI、专业软件/高密度工作流与技术栈参考。技术栈参考不单独成篇，附在各参考文档末尾。
 
 它不是视觉模板，也不是某个框架的代码；它回答的是"在什么场景下、应该怎么判断、为什么"。
 
 ## 版本
 
+- **1.0.1（2026-12-04）**：技术栈参考并入每篇参考文档末尾（共 20 篇），移除独立的技术栈文档。
 - **1.0.0（2026-12-02）**：首次公开发布；21 篇参考文档，按 5 类组织。
 
 ## 目录结构
@@ -28,10 +29,10 @@ universal-design/
     ├── 02-patterns/        # 模式 6 篇
     ├── 03-data-and-ai/     # 数据与 AI 3 篇
     ├── 04-professional/    # 专业形态 3 篇
-    └── 05-tooling/         # 工具 2 篇
+    └── 05-tooling/         # 工具 1 篇
 ```
 
-编号在类内从 01 开始，不再全局递增。
+编号在类内从 01 开始，不再全局递增。技术栈参考不再单独成篇，附在各参考文档末尾。
 
 ## 安装
 
@@ -98,7 +99,6 @@ git clone https://github.com/Quality-Project-Creator/universal-design-skill.git
 ### 工具（05-tooling）
 
 - [工具-01 设计评审清单](references/05-tooling/01-review-checklist.md)
-- [工具-02 技术栈选型参考](references/05-tooling/02-tech-stack.md)
 
 ## 设计底线
 

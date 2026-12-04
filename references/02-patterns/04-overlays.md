@@ -146,3 +146,15 @@
 - [ ] 通知按紧急程度分级，同类折叠，可深链，且不含敏感信息。
 - [ ] 超过一秒的等待有进度反馈，按能否量化选择确定/不确定型，可取消且不做假进度。
 - [ ] 浮层关闭后焦点回到触发元素，模态内焦点不会逃逸。
+
+## 技术栈
+
+> 浮层的难点是焦点、层级与关闭语义；用成熟原语，不要手写 portal、焦点陷阱与滚动锁。
+
+- **对话框与菜单用可访问原语。** React 项目用 Radix Dialog/Popover/DropdownMenu、React Aria Overlays 或 Headless UI；焦点陷阱、Esc、外部点击与焦点归还都由库处理。
+- **通知选择克制。** 轻提示可用 Sonner 或 react-hot-toast，但高频操作优先行内状态；重要错误必须可回看，不能只靠一次性 toast。
+- **平台浮层用原生 API。** iOS/macOS 用 sheet/popover/alert，Android 用 Dialog/BottomSheet，桌面用 Tauri 的 dialog 插件或 Electron 的 `dialog`/模态窗口；不要用 HTML 模拟系统级警告。
+- **层级用令牌管理。** 定义 z-index 阶梯（内容、吸顶、抽屉、模态、toast），组件引用层级名而不是随手写 9999；一次只开一层模态。
+- **滚动锁与键盘避让交给原语。** 模态打开时锁背景滚动、恢复焦点；移动端用平台键盘避让或 `VisualViewport`，不要硬编码偏移。
+- **通知通道按平台接。** Web 用 Notification API + Service Worker，移动端用 APNs/FCM，桌面用系统通知；权限在用户理解价值后再请求。
+- **进度组件区分确定与不确定。** 确定型用真实进度与可取消动作，不确定型只在无法量化时使用；不要做假进度条。

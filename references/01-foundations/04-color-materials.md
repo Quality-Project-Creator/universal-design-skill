@@ -125,3 +125,15 @@
 - [ ] 尊重降低透明度与增强对比度设置，关闭效果后仍可用。
 - [ ] 状态色在同一产品与地区内语义一致；跨文化市场按地区映射，并保留图标与文字。
 - [ ] 关键颜色在多设备、不同亮度与户外光照下检查过。
+
+## 技术栈
+
+> 颜色实现的第一原则是"只有令牌，没有散落色值"；第二原则是主题切换只换值，不改组件。
+
+- **令牌用 W3C Design Tokens（DTCG）或 CSS 自定义属性。** 设计端与代码端共用同一套命名；大规模项目可用 Style Dictionary 或 Tokens Studio 生成各平台产物。
+- **现代 CSS 颜色函数优先，但保留回退。** `oklch()` 让亮度与色相一致、`color-mix()` 派生悬停与禁用态、`light-dark()` 绑定深浅模式；不支持时回退到预计算的十六进制或 `rgb()`。
+- **主题切换用 `prefers-color-scheme` 与显式 `color-scheme`。** 首屏渲染前确定外观，避免闪白；需要手动覆盖时用 `data-theme`，不要复制一整套组件样式。
+- **对比度按最终合成背景验算。** 用 axe、Chrome DevTools 或 Stark 检查；半透明材质与图片上的文字取最坏背景计算，工具测不到就人工取样。
+- **半透明与模糊要能降级。** `backdrop-filter` 只用于悬浮层，`@supports` 不成立时退回不透明表面；尊重 `prefers-reduced-transparency` 与 `forced-colors`。
+- **广色域是增强。** 在 sRGB 设计，`color(display-p3 …)` 只做增强并提供 sRGB 回退；导出图片嵌入 ICC 描述。
+- **原生主题各用其系统。** iOS 用 Asset Catalog 与动态色，Android 用 Compose 的 `MaterialTheme` 与动态取色，Qt 用 `QPalette`；语义角色保持一致，不逐控件手改。

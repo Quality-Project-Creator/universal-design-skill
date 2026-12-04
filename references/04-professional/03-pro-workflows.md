@@ -145,3 +145,17 @@
 - [ ] 响应落在 0.1 / 1 / 10 秒的分档内，乐观更新可回滚，长任务可离开并续上。
 - [ ] 首次进入有示例工作区与任务级引导，评论锚定对象，审阅状态与审批权可见。
 - [ ] 配置、布局与键位可导入导出，升级不重置；团队预设可锁定关键项。
+
+## 技术栈
+
+> 专业工具的默认评估顺序是 GPUI → Tauri → Electron，但"评估顺序"不等于"默认选择"；第一个通过全部门槛的候选才是结果。
+
+- **GPUI 只在三道门槛都满足时选。** 项目已有 Rust 代码与工具链、产品是数据/键盘密集型专业工具、能锁版本并承担升级回归；三道不全就以 Tauri 为实际默认。
+- **GPUI 的风险要写进选型记录。** pre-1.0、破坏性变更、文档薄、生态分散、无官方移动端、无障碍（AccessKit）仍在完善；不满足门槛时选它是把框架风险转成产品风险。
+- **Tauri 是多数业务桌面与已有 Web 前端的默认。** 系统 WebView + 前端复用，包体与内存可控；代价是引擎差异，关键界面要在三平台各验收一遍。
+- **Electron 只在三种情况兜底。** 需要像素级一致、依赖最新 Chromium 能力、已有 Web 产品要最低成本套壳；选它必须附隔离、沙箱、CSP 与远程内容策略。
+- **其他桌面选项按约束用。** 已有 Flutter 移动端 → Flutter Desktop；工业、嵌入式或长期稳定与成熟无障碍 → Qt 6（注意 LGPL/GPL）；单平台最佳集成 → WinUI/SwiftUI/AppKit；要留在 Rust 但避开 GPUI 风险 → Iced/Slint/egui。
+- **表格与虚拟化先复用。** 原生 `NSTableView`/`QTableView` 或 TanStack Table + Virtual；自绘表格要自己补复用、冻结列与键盘选择。
+- **命令面板与键位用成熟方案。** Web 外壳可用 cmdk/kbar，原生用平台命令系统；键位存成可导入导出的配置，并做冲突检测。
+- **性能用真实工具定位。** Tracy、Perfetto、Instruments 找主线程阻塞与重绘热点，先做虚拟化、增量更新与防抖，再谈自绘。
+- **官方文档：** [GPUI](https://zed.dev/docs)、[Tauri](https://v2.tauri.app/)、[Electron](https://www.electronjs.org/docs/latest/)、[Flutter](https://docs.flutter.dev/)、[Qt 6](https://doc.qt.io/)、[Iced](https://iced.rs/)、[Slint](https://slint.dev/)、[egui](https://github.com/emilk/egui)。

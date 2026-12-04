@@ -133,3 +133,15 @@
 - [ ] 加载中有占位、失败有兜底，没有布局跳动与裂图。
 - [ ] 功能性图片有具体替代文本，装饰性图片留空，图表有数据摘要。
 - [ ] 品牌不遮挡内容、不拖慢启动、不抢主操作；插画风格统一且人物真实多元。
+
+## 技术栈
+
+> 图标与图像的实现目标只有两个：任意分辨率清晰、加载不拖垮布局。
+
+- **图标优先内联 SVG 或 SVG sprite。** 用 `currentColor` 跟随文字色；统一 `viewBox`、线宽与圆角；上线前用 SVGO 压掉元数据，但不要压掉可访问性属性。
+- **图标库按风格选一套，不混用。** Lucide、Tabler、Phosphor、Material Symbols 都提供一致的网格与描边；平台工具可用 SF Symbols 或系统符号，混用前先按同一网格重绘。
+- **位图用现代格式与响应式图片。** `<picture>` + `srcset`/`sizes` 分发 AVIF/WebP，JPEG 兜底；设置 `width`/`height` 或 `aspect-ratio` 预留空间，`loading="lazy"` 与 `decoding="async"` 只给视口外图片。
+- **裁剪用 `object-fit` 与 `object-position`。** 头像与商品图按主体设焦点，不靠统一居中；需要服务端裁剪时把焦点坐标存进数据模型，由 CDN 按尺寸生成。
+- **产品图标按平台资产规格交付。** PWA 提供 `maskable` 图标与多尺寸 manifest；桌面与移动用各平台的资源目录，深色与单色变体单独提供。
+- **图像处理放到构建或 CDN。** Sharp、Squoosh 做构建期压缩，imgproxy、Cloudinary、ImageKit 做按需裁剪与格式协商；不要把原图直接塞进前端包。
+- **验证看弱网与真实像素比。** 在 1x/2x/3x、慢网与深色模式下检查清晰度、布局跳动与裂图兜底。

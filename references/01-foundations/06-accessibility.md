@@ -121,3 +121,15 @@
 - [ ] 自动超时可延长，破坏性操作可撤销或需确认。
 - [ ] 减少动态效果、高对比度、字号缩放、从右到左方向均被正确响应。
 - [ ] 界面对不同年龄、性别、能力、文化的用户保持中性且无刻板假设。
+
+## 技术栈
+
+> 无障碍最有效的"技术栈"是语义 HTML/原生控件加自动化检查；ARIA 是补丁，不是地基。
+
+- **优先原生语义元素。** `button`、`a`、`input`、`dialog`、`details` 自带角色与键盘行为；自定义控件必须有名称、角色、状态与完整键盘支持，宁可不做也不要半成品。
+- **用无障碍原语库，而不是从零造。** React 项目优先 React Aria、Radix Primitives 或 Ark UI；它们处理焦点陷阱、读屏播报与 RTL，自己实现这些细节的失败率很高。
+- **静态检查进 CI。** `eslint-plugin-jsx-a11y` 拦截常见错误，`axe-core` 跑页面级扫描，Lighthouse CI 设预算；自动化只能覆盖一部分问题，不能替代手工验收。
+- **组件测试用 Playwright + axe。** 关键页面与浮层在打开状态下扫描，键盘路径用 `page.keyboard` 走查；Storybook 项目加 a11y addon 做逐组件检查。
+- **读屏与真实设备验收。** Windows 用 NVDA + Chrome/Firefox，macOS/iOS 用 VoiceOver + Safari，Android 用 TalkBack，Linux 用 Orca；只跑自动化等于没测。
+- **尊重系统偏好。** `prefers-reduced-motion`、`prefers-contrast`、`forced-colors`、`prefers-reduced-transparency` 都要有对应样式；不要自建一套无障碍开关。
+- **自绘框架先确认无障碍能力。** GPUI 依赖 AccessKit 且仍在完善，Qt、Flutter、Electron 各有自己的语义树；选型时把读屏支持当作门槛，见 [专业-03](../04-professional/03-pro-workflows.md) 技术栈。

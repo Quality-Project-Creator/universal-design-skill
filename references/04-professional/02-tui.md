@@ -173,3 +173,17 @@
 - [ ] 崩溃后能提示未完成并恢复检查点，异常路径也还原终端。
 - [ ] 配置、布局、筛选与滚动位置在重启后恢复，配置升级不清空用户设置。
 - [ ] 在 SSH、复用器与慢终端上实测过延迟与重绘成本。
+
+## 技术栈
+
+> TUI 选型按语言与分发方式定；交互契约（焦点、颜色、Ctrl+C）不随框架改变。
+
+- **Rust → [Ratatui](https://ratatui.rs/)。** 即时模式、控件少、可控性高；适合高频重绘与精细布局，配 Crossterm 处理终端。
+- **Go → [Bubble Tea](https://github.com/charmbracelet/bubbletea)。** Elm 架构，配 Lip Gloss 做样式、Bubbles 提供常用组件；状态可测、生态活跃。
+- **Python → [Textual](https://textual.textualize.io/)。** 组件化与 CSS 式样式，终端、浏览器与 SSH 皆可运行；已有 Python 运维/数据代码时首选。
+- **C/C++ → [notcurses](https://github.com/dankamongmen/notcurses)。** 真彩、多媒体与高性能；适合对渲染有强要求的场景，代价是 API 面积大。
+- **只要进度条、表格或选择，用轻组件。** 全屏框架会带来焦点、重绘与终端兼容成本，一次性脚本不该承担。
+- **跨 SSH、低带宽坚持纯文本渲染。** 需要图片或高帧率才考虑 notcurses 或图形协议；先测输入回显延迟与带宽占用。
+- **状态复杂、要单测，优先 Elm 架构。** Bubble Tea 与 Ratatui 的 TEA 模式天然可测；把状态散在渲染代码里，测试只能靠截屏。
+- **单文件分发需求会反向决定语言。** 已有 Python 数据/运维代码时先用 Textual；要单二进制再迁 Rust/Go。
+- **用框架自带的测试后端。** Ratatui 的 `TestBackend`、Bubble Tea 的 `teatest`、Textual 的 Pilot 都能做无终端快照；交互契约仍按本文的清单验收。
